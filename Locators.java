@@ -6,7 +6,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 
 public class Locators {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InterruptedException {
 		//implicit wait - 
 		
 		System.setProperty("webdriver.chrome.driver", "C:/Selenium/Drivers/chromedriver-win64/chromedriver.exe");
@@ -24,6 +24,7 @@ public class Locators {
 		
 		driver.findElement(By.linkText("Forgot your password?")).click();
 		
+		Thread.sleep(2000);
 		driver.findElement(By.xpath("//input[@placeholder='Name']")).sendKeys("Rohit");
 		
 		driver.findElement(By.cssSelector("input[placeholder='Email']")).sendKeys("rohit@rsa.com");
@@ -42,12 +43,19 @@ public class Locators {
 		System.out.println("The Locators are completed");
 		
 		
+		driver.findElement(By.xpath("//div[@class='forgot-pwd-btn-conainer']/button[1]")).click();
 		
+		Thread.sleep(2000);
 		
+		driver.findElement(By.cssSelector("#inputUsername")).sendKeys("rahul");
 		
+		driver.findElement(By.cssSelector("input[type*='pass']")).sendKeys("rahulshettyacademy");
 		
+		driver.findElement(By.id("chkboxOne")).click();
 		
+		driver.findElement(By.xpath("//button[contains(@class,'submit')]")).click();
 		
+	
 	}
 	
 }
