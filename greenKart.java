@@ -1,3 +1,4 @@
+import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -13,7 +14,10 @@ public class greenKart {
 	{
 		System.getProperty("webdriver.chrome.driver","C:/Selenium/Drivers/chromedriver.exe");
 		WebDriver driver = new ChromeDriver();
-		driver.manage().window().maximize();
+//		driver.manage().window().maximize();
+		
+		//Implicite wait
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
 
 	
 	String[] itemsNeeded = { "Brocolli","Beetroot","Mushroom","Banana"};
@@ -26,6 +30,8 @@ public class greenKart {
 		driver.findElement(By.cssSelector("img[alt='Cart']")).click();
 		driver.findElement(By.xpath("//div/button[text()='PROCEED TO CHECKOUT']")).click();
 		driver.findElement(By.cssSelector("input.promoCode")).sendKeys("rahulshettyacademy");
+		driver.findElement(By.cssSelector("button.promoBtn")).click();
+		System.out.println(driver.findElement(By.xpath("//span[@class='promoInfo']")).getText());
 		
 		
 		
