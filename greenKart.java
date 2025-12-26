@@ -7,6 +7,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class greenKart {
 
@@ -31,6 +33,12 @@ public class greenKart {
 		driver.findElement(By.xpath("//div/button[text()='PROCEED TO CHECKOUT']")).click();
 		driver.findElement(By.cssSelector("input.promoCode")).sendKeys("rahulshettyacademy");
 		driver.findElement(By.cssSelector("button.promoBtn")).click();
+			
+	//Explicit wait
+				WebDriverWait w = new WebDriverWait(driver,Duration.ofSeconds(5));
+				w.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[@class='promoInfo']")));
+		
+		
 		System.out.println(driver.findElement(By.xpath("//span[@class='promoInfo']")).getText());
 		
 		
